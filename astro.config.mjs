@@ -4,7 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://quefemolesa.cat',
+  site: 'https://joc7188.github.io',
+  base: '/quefemolesa',
   integrations: [
     preact({ compat: true }),
     sitemap({

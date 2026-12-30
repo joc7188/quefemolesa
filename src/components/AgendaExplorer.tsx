@@ -346,7 +346,7 @@ export default function AgendaExplorer({ events, venues, locale }: Props) {
                     const isSaved = savedIds.includes(ev.id);
                     const detailUrl = localizedPath(locale, `/esdeveniment/${ev.slug}`);
                     const whatsappText = encodeURIComponent(
-                      `${cat.icon} ${ev.translations[locale].title} · ${venue ? venue.name : s.customLocation} · ${formatEventDate(s.startAt, locale)} ${formatEventTime(s.startAt, locale)} 👉 https://quefemolesa.cat${detailUrl}`
+                      `${cat.icon} ${ev.translations[locale].title} · ${venue ? venue.name : s.customLocation} · ${formatEventDate(s.startAt, locale)} ${formatEventTime(s.startAt, locale)} 👉 https://joc7188.github.io${detailUrl}`
                     );
                     const gcalUrl = buildGoogleCalendarUrl(ev, s, venue, locale);
 

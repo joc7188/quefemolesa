@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import type { Locale } from '../types/events';
-import { LOCALES, UI_STRINGS, localizedPath } from '../i18n/translations';
+import { LOCALES, UI_STRINGS, localizedPath, withBase } from '../i18n/translations';
 
 interface Props {
   title: string;
@@ -13,7 +13,7 @@ interface Props {
 
 const { title, description, locale, currentPath = '/', jsonLd } = Astro.props;
 const t = UI_STRINGS[locale];
-const siteBase = 'https://quefemolesa.cat';
+const siteBase = 'https://joc7188.github.io';
 
 function switchLocaleUrl(target: Locale): string {
   const clean = currentPath.replace(/^\/(ca|es|en)(\/|$)/, '/');
@@ -28,7 +28,7 @@ function switchLocaleUrl(target: Locale): string {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,7 +52,7 @@ function switchLocaleUrl(target: Locale): string {
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Feeds -->
-    <link rel="alternate" type="application/rss+xml" title="QueFemOlesa.cat RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="QueFemOlesa RSS" href={withBase('/rss.xml')} />
 
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -130,10 +130,10 @@ function switchLocaleUrl(target: Locale): string {
           <p class="text-xs mt-1">{t.footerNotice}</p>
         </div>
         <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
-          <a href="/calendari.ics" class="rounded-lg border border-olive-200 px-3 py-1.5 text-olive-800 hover:bg-olive-50">
+          <a href={withBase('/calendari.ics')} class="rounded-lg border border-olive-200 px-3 py-1.5 text-olive-800 hover:bg-olive-50">
             📅 {t.subscribeFeed}
           </a>
-          <a href="/rss.xml" class="rounded-lg border border-olive-200 px-3 py-1.5 text-olive-800 hover:bg-olive-50">
+          <a href={withBase('/rss.xml')} class="rounded-lg border border-olive-200 px-3 py-1.5 text-olive-800 hover:bg-olive-50">
             📡 RSS
           </a>
         </div>

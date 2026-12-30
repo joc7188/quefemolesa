@@ -271,12 +271,18 @@ export const UI_STRINGS: Record<Locale, Record<string, string>> = {
   },
 };
 
+export function withBase(path: string): string {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  return `${base}${clean}` || '/';
+}
+
 export function localePrefix(locale: Locale): string {
   return locale === 'ca' ? '' : `/${locale}`;
 }
 
 export function localizedPath(locale: Locale, path: string): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
-  if (locale === 'ca') return clean;
-  return `/${locale}${clean === '/' ? '' : clean}` || `/${locale}`;
+  const rel = locale === 'ca' ? clean : `/${locale}${clean === '/' ? '' : clean}` || `/${locale}`;
+  return withBase(rel);
 }

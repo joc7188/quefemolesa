@@ -53,7 +53,7 @@ export default function EventReminderBar({ event, venues, locale }: Props) {
 
   const gcalUrl = buildGoogleCalendarUrl(event, session, venue, locale);
   const cat = CATEGORY_META[event.category];
-  const detailUrl = `https://quefemolesa.cat${localizedPath(locale, `/esdeveniment/${event.slug}`)}`;
+  const detailUrl = `https://joc7188.github.io${localizedPath(locale, `/esdeveniment/${event.slug}`)}`;
   const whatsappText = encodeURIComponent(
     `${cat.icon} ${event.translations[locale].title}\n📅 ${formatEventDate(session.startAt, locale)} · ${formatEventTime(session.startAt, locale)}\n📍 ${venue ? venue.name : session.customLocation}\n💶 ${event.priceLabel[locale]}\n👉 ${detailUrl}`
   );
