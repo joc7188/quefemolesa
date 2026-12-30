@@ -1,0 +1,11 @@
+---
+import VenuesView from '../../views/VenuesView.astro';
+import type { Locale } from '../../types/events';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Locale };
+---
+<VenuesView locale={lang} />

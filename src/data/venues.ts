@@ -1,0 +1,118 @@
+import type { Venue } from '../types/events';
+
+export const VENUES: Venue[] = [
+  {
+    id: 'teatre-el-casal',
+    name: 'Teatre El Casal',
+    address: 'Carrer del Metge Carrera, 69',
+    lat: 41.5432,
+    lng: 1.8946,
+    transitNote: {
+      ca: 'FGC Olesa de Montserrat a 5 min a peu · Pàrquing al c/ Lluís Puigjaner',
+      es: 'FGC Olesa de Montserrat a 5 min a pie · Parking en c/ Lluís Puigjaner',
+      en: 'FGC Olesa station 5 min walk · Parking on c/ Lluís Puigjaner',
+    },
+    googleMapsUrl: 'https://maps.google.com/?q=El+Casal+d+Olesa+Carrer+del+Metge+Carrera+69+Olesa+de+Montserrat',
+    appleMapsUrl: 'https://maps.apple.com/?q=Teatre+El+Casal+Olesa+de+Montserrat',
+  },
+  {
+    id: 'teatre-la-passio',
+    name: 'Teatre de La Passió',
+    address: "Plaça de l'Oli, s/n",
+    lat: 41.5471,
+    lng: 1.8925,
+    transitNote: {
+      ca: 'FGC Olesa a 10 min a peu · Gran aparcament gratuït davant del teatre',
+      es: 'FGC Olesa a 10 min a pie · Gran aparcamiento gratuito frente al teatro',
+      en: 'FGC Olesa 10 min walk · Large free parking lot in front of the theatre',
+    },
+    googleMapsUrl: 'https://maps.google.com/?q=Teatre+de+La+Passio+Olesa+de+Montserrat',
+    appleMapsUrl: 'https://maps.apple.com/?q=Teatre+de+La+Passio+Olesa+de+Montserrat',
+  },
+  {
+    id: 'biblioteca-santa-oliva',
+    name: 'Biblioteca Santa Oliva',
+    address: 'Carrer de Salvador Casas, 26',
+    lat: 41.5449,
+    lng: 1.8938,
+    transitNote: {
+      ca: 'Al centre del poble, a 6 min de l’estació FGC',
+      es: 'En el centro del pueblo, a 6 min de la estación FGC',
+      en: 'Town center, 6 min walk from FGC station',
+    },
+    googleMapsUrl: 'https://maps.google.com/?q=Biblioteca+Santa+Oliva+Olesa+de+Montserrat',
+    appleMapsUrl: 'https://maps.apple.com/?q=Biblioteca+Santa+Oliva+Olesa+de+Montserrat',
+  },
+  {
+    id: 'cal-puigjaner',
+    name: 'Cal Puigjaner (Espai Montserrat)',
+    address: 'Carrer Creu Real, 18',
+    lat: 41.5445,
+    lng: 1.8955,
+    transitNote: {
+      ca: 'Nucli Antic · Accés a peu des de la Plaça Nova',
+      es: 'Casco Antiguo · Acceso a pie desde Plaça Nova',
+      en: 'Old Town · Pedestrian access from Plaça Nova',
+    },
+    googleMapsUrl: 'https://maps.google.com/?q=Cal+Puigjaner+Olesa+de+Montserrat',
+    appleMapsUrl: 'https://maps.apple.com/?q=Cal+Puigjaner+Olesa+de+Montserrat',
+  },
+  {
+    id: 'pista-atletisme',
+    name: "Pista d'Atletisme / Pavelló Salvador Boada",
+    address: "Carrer de l'Esport, s/n",
+    lat: 41.5398,
+    lng: 1.8912,
+    transitNote: {
+      ca: 'Zona esportiva · FGC Olesa a 4 min · Aparcament ampli',
+      es: 'Zona deportiva · FGC Olesa a 4 min · Amplio aparcamiento',
+      en: 'Sports complex · FGC Olesa 4 min walk · Ample parking',
+    },
+    googleMapsUrl: 'https://maps.google.com/?q=Pista+Atletisme+Olesa+de+Montserrat',
+    appleMapsUrl: 'https://maps.apple.com/?q=Pista+Atletisme+Olesa+de+Montserrat',
+  },
+  {
+    id: 'parc-municipal',
+    name: 'Parc Municipal',
+    address: 'Plaça de Catalunya, s/n',
+    lat: 41.5425,
+    lng: 1.8929,
+    transitNote: {
+      ca: 'A 3 min de l’estació FGC Olesa de Montserrat',
+      es: 'A 3 min de la estación FGC Olesa de Montserrat',
+      en: '3 min walk from FGC Olesa station',
+    },
+    googleMapsUrl: 'https://maps.google.com/?q=Parc+Municipal+Olesa+de+Montserrat',
+    appleMapsUrl: 'https://maps.apple.com/?q=Parc+Municipal+Olesa+de+Montserrat',
+  },
+  {
+    id: 'casa-cultura',
+    name: 'Casa de Cultura / Auditori',
+    address: 'Carrer de Salvador Casas, 26',
+    lat: 41.5451,
+    lng: 1.8940,
+    transitNote: {
+      ca: 'Edifici annex a la Biblioteca Santa Oliva',
+      es: 'Edificio anexo a la Biblioteca Santa Oliva',
+      en: 'Building next to Biblioteca Santa Oliva',
+    },
+    googleMapsUrl: 'https://maps.google.com/?q=Casa+de+Cultura+Olesa+de+Montserrat',
+    appleMapsUrl: 'https://maps.apple.com/?q=Casa+de+Cultura+Olesa+de+Montserrat',
+  },
+  {
+    id: 'placa-felix-figueras',
+    name: 'Plaça de Fèlix Figueras i Aragay',
+    address: 'Plaça de Fèlix Figueras i Aragay, s/n',
+    lat: 41.5441,
+    lng: 1.8949,
+    transitNote: {
+      ca: "Davant l'Ajuntament d'Olesa · Centre vila",
+      es: 'Frente al Ayuntamiento de Olesa · Centro',
+      en: 'In front of Olesa Town Hall · Town center',
+    },
+    googleMapsUrl: 'https://maps.google.com/?q=Ajuntament+Olesa+de+Montserrat',
+    appleMapsUrl: 'https://maps.apple.com/?q=Ajuntament+Olesa+de+Montserrat',
+  },
+];
+
+export const VENUE_MAP = Object.fromEntries(VENUES.map((v) => [v.id, v]));

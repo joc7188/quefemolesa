@@ -1,0 +1,19 @@
+---
+import EventDetailView from '../../../views/EventDetailView.astro';
+import { EVENTS } from '../../../data/events';
+import type { Locale } from '../../../types/events';
+
+export function getStaticPaths() {
+  const langs: Locale[] = ['es', 'en'];
+  return langs.flatMap((lang) =>
+    EVENTS.map((event) => ({
+      params: { lang, slug: event.slug },
+      props: { event },
+    }))
+  );
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const { event } = Astro.props;
+---
+<EventDetailView event={event} locale={lang} />

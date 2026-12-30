@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventReminderBar from '../components/EventReminderBar';
+import type { Locale, OlesaEvent } from '../types/events';
+import { CATEGORY_META, UI_STRINGS, localizedPath } from '../i18n/translations';
+import { VENUE_MAP } from '../data/venues';
+
+interface Props {
+  event: OlesaEvent;
+  locale: Locale;
+}
+
+const { event, locale } = Astro.props;
+const t = UI_STRINGS[locale];
+const tr = event.translations[locale];
+const cat = CATEGORY_META[event.category];
+const firstSession = event.sessions[0];
+const firstVenue = firstSession?.venueId ? VENUE_MAP[firstSession.venueId] : undefined;
+
+const eventStatusUrl =
+  firstSession?.status === 'cancelled'
+    ? 'https://schema.org/EventCancelled'
+    : firstSession?.status === 'postponed'
+      ? 'https://schema.org/EventPostponed'
+      : 'https://schema.org/EventScheduled';
+
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: tr.title,
+  description: tr.summary,
+  startDate: firstSession?.startAt,
+  endDate: firstSession?.endAt ?? firstSession?.startAt,
+  eventStatus: eventStatusUrl,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: firstVenue ? firstVenue.name : firstSession?.customLocation || 'Olesa de Montserrat',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: firstVenue?.address || 'Olesa de Montserrat',
+      addressLocality: 'Olesa de Montserrat',
+      addressRegion: 'Barcelona',
+      postalCode: '08640',
+      addressCountry: 'ES',
+    },
+  },
+  organizer: {
+    '@type': 'Organization',
+    name: event.sourceName,
+    url: event.sourceUrl,
+  },
+};
+---
+
+<BaseLayout
+  title={`${tr.title} · QueFemOlesa.cat`}
+  description={tr.summary}
+  locale={locale}
+  currentPath={`/esdeveniment/${event.slug}`}
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-3xl px-4 py-8 space-y-6">
+    <a href={localizedPath(locale, '/')} class="inline-block text-sm font-semibold text-olive-700 hover:underline">
+      {t.backToAgenda}
+    </a>
+
+    <header class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${cat.bg} ${cat.color}`}>
+          {cat.icon} {cat.labels[locale]}
+        </span>
+        <span class="rounded-full bg-olive-100 px-3 py-1 text-xs font-bold text-olive-800">
+          💶 {event.priceLabel[locale]}
+        </span>
+        <span class="rounded-full bg-cream border border-olive-200 px-3 py-1 text-xs font-medium text-muted">
+          {t.ageLabel} {event.ageRange.join(', ')}
+        </span>
+        {event.accessibilityTags.map((tag) => (
+          <span class="rounded-full bg-sky-50 px-2.5 py-1 text-xs font-bold uppercase text-sky-800">
+            ♿ {tag}
+          </span>
+        ))}
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-olive-900">
+        {tr.title}
+      </h1>
+      <p class="text-lg text-muted">{tr.summary}</p>
+    </header>
+
+    <EventReminderBar client:load event={event} venues={VENUE_MAP} locale={locale} />
+
+    <div class="rounded-2xl border border-olive-200 bg-white p-6 shadow-xs space-y-4">
+      <p class="leading-relaxed text-ink">{tr.description}</p>
+      <p class="pt-3 border-t border-olive-100 text-xs text-muted">
+        {t.sourceLabel}{' '}
+        <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-olive-700 underline">
+          {event.sourceName} ↗
+        </a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>

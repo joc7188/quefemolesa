@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Locale } from '../types/events';
+import { UI_STRINGS, localizedPath } from '../i18n/translations';
+import { VENUES } from '../data/venues';
+import { EVENTS } from '../data/events';
+import { formatEventDate, formatEventTime } from '../utils/dates';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_STRINGS[locale];
+---
+
+<BaseLayout
+  title={`${t.venuesTitle} · QueFemOlesa.cat`}
+  description={t.venuesSubtitle}
+  locale={locale}
+  currentPath="/espais"
+>
+  <section class="mx-auto max-w-6xl px-4 py-8 space-y-6">
+    <div>
+      <h1 class="font-display text-3xl font-extrabold text-olive-900">📍 {t.venuesTitle}</h1>
+      <p class="mt-1.5 text-muted">{t.venuesSubtitle}</p>
+    </div>
+
+    <!-- Embedded OpenStreetMap of Olesa de Montserrat -->
+    <div class="overflow-hidden rounded-2xl border border-olive-200 bg-white shadow-xs">
+      <iframe
+        title="Mapa d'Olesa de Montserrat"
+        class="h-72 w-full border-0"
+        loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=1.8830%2C41.5360%2C1.9040%2C41.5510&layer=mapnik&marker=41.5441%2C1.8949"
+      ></iframe>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      {VENUES.map((venue) => {
+        const upcoming = EVENTS.filter((ev) => ev.sessions.some((s) => s.venueId === venue.id)).slice(0, 3);
+        return (
+          <div class="rounded-2xl border border-olive-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <h2 class="font-display text-xl font-bold text-olive-900">{venue.name}</h2>
+              <p class="text-sm text-ink">{venue.address}, 08640 Olesa de Montserrat</p>
+              <p class="text-xs text-muted">🚆 {venue.transitNote[locale]}</p>
+
+              {upcoming.length > 0 && (
+                <div class="pt-3 border-t border-olive-100 space-y-1.5">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-olive-700">{t.upcomingTitle}</p>
+                  {upcoming.map((ev) => (
+                    <a
+                      href={localizedPath(locale, `/esdeveniment/${ev.slug}`)}
+                      class="block text-xs font-medium text-ink hover:text-olive-700"
+                    >
+                      • {ev.translations[locale].title} ({formatEventDate(ev.sessions[0].startAt, locale)} · {formatEventTime(ev.sessions[0].startAt, locale)})
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div class="flex gap-2 text-xs font-bold">
+              <a
+                href={venue.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg bg-olive-700 px-3 py-2 text-white hover:bg-olive-900"
+              >
+                Google Maps ↗
+              </a>
+              <a
+                href={venue.appleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg border border-olive-200 px-3 py-2 text-olive-900 hover:bg-olive-50"
+              >
+                Apple Maps ↗
+              </a>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

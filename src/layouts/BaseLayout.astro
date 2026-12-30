@@ -1,0 +1,159 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../types/events';
+import { LOCALES, UI_STRINGS, localizedPath } from '../i18n/translations';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  currentPath?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, locale, currentPath = '/', jsonLd } = Astro.props;
+const t = UI_STRINGS[locale];
+const siteBase = 'https://quefemolesa.cat';
+
+function switchLocaleUrl(target: Locale): string {
+  const clean = currentPath.replace(/^\/(ca|es|en)(\/|$)/, '/');
+  return localizedPath(target, clean || '/');
+}
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- hreflang SEO -->
+    {LOCALES.map((loc) => (
+      <link rel="alternate" hreflang={loc} href={`${siteBase}${switchLocaleUrl(loc)}`} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${siteBase}${switchLocaleUrl('ca')}`} />
+
+    <!-- OpenGraph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === 'ca' ? 'ca_ES' : locale === 'es' ? 'es_ES' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Feeds -->
+    <link rel="alternate" type="application/rss+xml" title="QueFemOlesa.cat RSS" href="/rss.xml" />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+  </head>
+  <body class="min-h-screen flex flex-col bg-cream text-ink antialiased">
+    <header class="sticky top-0 z-40 border-b border-olive-200/70 bg-cream/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <a href={localizedPath(locale, '/')} class="flex items-center gap-2.5 group">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-olive-700 text-lg text-white shadow-sm group-hover:bg-olive-500 transition-colors">
+            🫒
+          </span>
+          <div class="leading-tight">
+            <span class="font-display text-lg font-extrabold tracking-tight text-olive-900">
+              QueFem<span class="text-terracotta-500">Olesa</span>
+            </span>
+            <span class="hidden sm:block text-[11px] text-muted">{t.siteTagline}</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+          <a href={localizedPath(locale, '/')} class="rounded-lg px-3 py-2 text-ink hover:bg-olive-100/70 transition-colors">
+            {t.navHome}
+          </a>
+          <a href={localizedPath(locale, '/calendari')} class="rounded-lg px-3 py-2 text-ink hover:bg-olive-100/70 transition-colors">
+            {t.navCalendar}
+          </a>
+          <a href={localizedPath(locale, '/espais')} class="rounded-lg px-3 py-2 text-ink hover:bg-olive-100/70 transition-colors">
+            {t.navVenues}
+          </a>
+          <a href={localizedPath(locale, '/guardats')} class="rounded-lg px-3 py-2 text-ink hover:bg-olive-100/70 transition-colors flex items-center gap-1.5">
+            <span>❤️ {t.navSaved}</span>
+            <span id="nav-saved-count" class="hidden rounded-full bg-terracotta-500 px-1.5 py-0.5 text-[11px] font-bold text-white">0</span>
+          </a>
+          <a href={localizedPath(locale, '/proposa')} class="ml-1 rounded-lg bg-olive-700 px-3.5 py-2 text-white hover:bg-olive-900 transition-colors">
+            + {t.navSubmit}
+          </a>
+        </nav>
+
+        <!-- Language Switcher -->
+        <div class="flex items-center rounded-lg border border-olive-200 bg-white p-0.5 text-xs font-semibold">
+          {LOCALES.map((loc) => (
+            <a
+              href={switchLocaleUrl(loc)}
+              class={`rounded-md px-2 py-1 uppercase transition-colors ${
+                loc === locale
+                  ? 'bg-olive-700 text-white'
+                  : 'text-muted hover:text-ink'
+              }`}
+            >
+              {loc}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Mobile bottom-style subnav -->
+      <div class="flex md:hidden items-center justify-around border-t border-olive-100 bg-white/80 px-2 py-1.5 text-xs font-medium">
+        <a href={localizedPath(locale, '/')} class="px-2 py-1 text-olive-900">{t.navHome}</a>
+        <a href={localizedPath(locale, '/calendari')} class="px-2 py-1 text-olive-900">{t.navCalendar}</a>
+        <a href={localizedPath(locale, '/espais')} class="px-2 py-1 text-olive-900">{t.navVenues}</a>
+        <a href={localizedPath(locale, '/guardats')} class="px-2 py-1 text-olive-900">❤️ {t.navSaved}</a>
+        <a href={localizedPath(locale, '/proposa')} class="rounded-md bg-olive-700 px-2.5 py-1 text-white">+ {t.navSubmit}</a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t border-olive-200 bg-white py-8 text-sm text-muted">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="font-display font-bold text-olive-900">QueFemOlesa.cat</p>
+          <p class="text-xs mt-1">{t.footerNotice}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+          <a href="/calendari.ics" class="rounded-lg border border-olive-200 px-3 py-1.5 text-olive-800 hover:bg-olive-50">
+            📅 {t.subscribeFeed}
+          </a>
+          <a href="/rss.xml" class="rounded-lg border border-olive-200 px-3 py-1.5 text-olive-800 hover:bg-olive-50">
+            📡 RSS
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      function updateSavedBadge() {
+        try {
+          const saved = JSON.parse(localStorage.getItem('qfo_saved') || '[]');
+          const el = document.getElementById('nav-saved-count');
+          if (el) {
+            el.textContent = String(saved.length);
+            el.classList.toggle('hidden', saved.length === 0);
+          }
+        } catch {}
+      }
+      updateSavedBadge();
+      window.addEventListener('qfo-saved-changed', updateSavedBadge);
+      window.addEventListener('storage', updateSavedBadge);
+    </script>
+  </body>
+</html>

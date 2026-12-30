@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SavedEventsView from '../components/SavedEventsView';
+import type { Locale } from '../types/events';
+import { UI_STRINGS } from '../i18n/translations';
+import { EVENTS } from '../data/events';
+import { VENUE_MAP } from '../data/venues';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_STRINGS[locale];
+---
+
+<BaseLayout
+  title={`${t.savedTitle} · QueFemOlesa.cat`}
+  description={t.savedSubtitle}
+  locale={locale}
+  currentPath="/guardats"
+>
+  <section class="mx-auto max-w-4xl px-4 py-8 space-y-6">
+    <div>
+      <h1 class="font-display text-3xl font-extrabold text-olive-900">❤️ {t.savedTitle}</h1>
+      <p class="mt-1.5 text-muted">{t.savedSubtitle}</p>
+    </div>
+
+    <SavedEventsView client:load events={EVENTS} venues={VENUE_MAP} locale={locale} />
+  </section>
+</BaseLayout>

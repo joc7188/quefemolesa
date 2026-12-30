@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AgendaExplorer from '../components/AgendaExplorer';
+import type { Locale } from '../types/events';
+import { UI_STRINGS } from '../i18n/translations';
+import { EVENTS } from '../data/events';
+import { VENUE_MAP } from '../data/venues';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_STRINGS[locale];
+---
+
+<BaseLayout
+  title={`QueFemOlesa.cat · ${t.heroTitle}`}
+  description={t.heroSubtitle}
+  locale={locale}
+  currentPath="/"
+>
+  <section class="bg-gradient-to-b from-olive-50 to-cream border-b border-olive-200/60 py-8 sm:py-10">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-olive-100 px-3 py-1 text-xs font-bold text-olive-800 mb-3">
+          📍 Olesa de Montserrat
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-olive-900">
+          {t.heroTitle}
+        </h1>
+        <p class="mt-2.5 text-base text-muted">
+          {t.heroSubtitle}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-6">
+    <AgendaExplorer client:load events={EVENTS} venues={VENUE_MAP} locale={locale} />
+  </section>
+</BaseLayout>
